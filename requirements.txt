@@ -1,0 +1,14 @@
+# YouTube to MP3 Converter Dependencies
+
+# yt-dlp with all optional dependencies (includes yt-dlp-ejs for JS challenge solving)
+yt-dlp[default]>=2026.12.12
+
+# HTTP library
+requests>=2.31.0
+
+# Note: Additional requirements installed by setup.py:
+# - Deno (JavaScript runtime) - installed automatically
+# - ffmpeg - must be installed manually for MP3 conversion
+#   - On Ubuntu/Debian: sudo apt install ffmpeg
+#   - On macOS with Homebrew: brew install ffmpeg
+#   - On Windows: Download from https://www.gyan.dev/ffmpeg/builds/
