@@ -8,7 +8,6 @@ requests>=2.31.0
 
 # Note: Additional requirements installed by setup.py:
 # - Deno (JavaScript runtime) - installed automatically
-# - ffmpeg - must be installed manually for MP3 conversion
+# - FFmpeg and FFprobe - installed automatically on Windows
 #   - On Ubuntu/Debian: sudo apt install ffmpeg
 #   - On macOS with Homebrew: brew install ffmpeg
-#   - On Windows: Download from https://www.gyan.dev/ffmpeg/builds/

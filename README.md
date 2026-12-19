@@ -4,23 +4,30 @@ This repository now contains a Python script that downloads YouTube videos and c
 
 ### Files:
 - `youtube_to_mp3.py` - Main converter script (updated with playlist support and Windows fixes)
+- `setup.py` - Automated dependency installer
 - `requirements.txt` - Python dependencies
 - `SETUP.md` - Detailed setup and usage instructions
 - `sample_playlist.json` - Example playlist file format
 - `diagnose_windows.py` - Windows diagnostic and troubleshooting tool
 
-### Quick Start:
+### Quick Start
+
+Install Python 3.11 or newer, then run the setup script from the project folder:
+
 ```bash
-# Install dependencies
-python -m pip install --upgrade -r requirements.txt
+python setup.py
+```
 
-# Install Deno for YouTube JavaScript challenges: https://deno.com/
+On Windows, setup installs the Python packages, Deno, FFmpeg and FFprobe
+automatically. Existing compatible installations are reused. Any required
+portable executables are stored in the ignored `.tools/bin/` directory and
+are discovered automatically by the converter.
 
-# Install ffmpeg (system dependency)
-# Ubuntu/Debian: sudo apt install ffmpeg
-# macOS: brew install ffmpeg
-# Windows: Download from https://ffmpeg.org/
+On macOS and Linux, install FFmpeg using your package manager before running
+the setup script (`brew install ffmpeg` or `sudo apt install ffmpeg`).
 
+### Usage
+```bash
 # Use the script - Single video
 python youtube_to_mp3.py "https://www.youtube.com/watch?v=VIDEO_ID"
 
@@ -52,8 +59,8 @@ python youtube_to_mp3.py "https://youtube.com/playlist?list=PLxxxxxx" -o ./downl
 ### Windows Users:
 If you get "yt-dlp not found" errors on Windows:
 ```bash
-# Test the fix
-python test_windows_fix.py
+# Install or update the dependencies
+python setup.py
 
 # Run diagnostics
 python diagnose_windows.py
@@ -61,6 +68,11 @@ python diagnose_windows.py
 # The script uses the current Python's yt-dlp module when available.
 # Otherwise it uses the yt-dlp executable on PATH.
 ```
+
+While a download is running, the converter displays **YT Music Converter**
+and its process ID (PID). On Windows, open Task Manager, go to **Details**,
+and match that PID to the Python process. The Windows console also uses
+the converter name and PID as its title.
 
 ### YouTube HTTP 403 Errors
 

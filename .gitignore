@@ -274,3 +274,6 @@ private/
 
 # Local checkout copies
 /git/
+
+# Portable dependencies installed by setup.py
+/.tools/

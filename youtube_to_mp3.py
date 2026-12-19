@@ -22,6 +22,7 @@ import argparse
 import json
 import importlib.util
 from pathlib import Path
+from runtime_tools import TOOLS_BIN, find_tool
 
 # Fix Windows console encoding for emojis
 if sys.platform == 'win32':
@@ -44,10 +45,12 @@ def yt_dlp_options(browser=None, cookies=None):
     elif browser:
         options.extend(['--cookies-from-browser', browser])
 
-    deno_name = 'deno.exe' if sys.platform == 'win32' else 'deno'
-    deno_path = Path.home() / '.deno' / 'bin' / deno_name
-    if deno_path.exists():
+    deno_path = find_tool('deno')
+    if deno_path:
         options.extend(['--js-runtimes', f'deno:{deno_path}'])
+    ffmpeg_path = find_tool('ffmpeg')
+    if ffmpeg_path and Path(ffmpeg_path).parent == TOOLS_BIN:
+        options.extend(['--ffmpeg-location', str(TOOLS_BIN)])
     return options
 
 
@@ -66,7 +69,7 @@ def check_dependencies():
     # Check ffmpeg
     ffmpeg_available = False
     try:
-        subprocess.run(['ffmpeg', '-version'], 
+        subprocess.run([find_tool('ffmpeg') or 'ffmpeg', '-version'],
                      stdout=subprocess.DEVNULL, 
                      stderr=subprocess.DEVNULL, 
                      check=True)
@@ -84,6 +87,8 @@ def check_dependencies():
             print('  python -m pip install --upgrade "yt-dlp[default]"')
         if 'ffmpeg' in missing:
             print("  Install ffmpeg from https://ffmpeg.org/download.html")
+            if sys.platform == 'win32':
+                print("  Or run: python setup.py")
         return False
     
     return True
@@ -209,7 +214,7 @@ def download_and_convert(youtube_url, output_dir='.', title_override=None, video
         # Use ffmpeg to convert
         try:
             ffmpeg_result = subprocess.run([
-                'ffmpeg', '-i', str(video_file), 
+                find_tool('ffmpeg') or 'ffmpeg', '-i', str(video_file),
                 '-codec:a', 'libmp3lame', 
                 '-b:a', '192k',
                 '-y',  # Overwrite output file
@@ -606,6 +611,13 @@ def main():
                        help='Path to cookies.txt file for age-restricted videos (use if --browser fails)')
     
     args = parser.parse_args()
+
+    process_title = f'YT Music Converter (PID {os.getpid()})'
+    if sys.platform == 'win32':
+        import ctypes
+
+        ctypes.windll.kernel32.SetConsoleTitleW(process_title)
+    print(process_title, flush=True)
     
     # Check if dependencies are installed
     if not check_dependencies():

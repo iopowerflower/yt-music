@@ -10,6 +10,7 @@ import sys
 import os
 import subprocess
 import importlib.util
+from runtime_tools import find_tool
 
 def check_python_info():
     """Display Python installation information."""
@@ -74,7 +75,7 @@ def check_ffmpeg_installation():
     print("\nffmpeg Installation Check:")
     
     try:
-        result = subprocess.run(['ffmpeg', '-version'], 
+        result = subprocess.run([find_tool('ffmpeg') or 'ffmpeg', '-version'],
                                capture_output=True, text=True, check=True)
         print("  ✓ ffmpeg is available")
         # Extract version from first line
@@ -82,7 +83,7 @@ def check_ffmpeg_installation():
         print(f"    {first_line}")
     except (subprocess.CalledProcessError, FileNotFoundError) as e:
         print(f"  ✗ ffmpeg not available: {e}")
-        print("    Install ffmpeg from: https://ffmpeg.org/download.html")
+        print("    Run python setup.py to install FFmpeg automatically on Windows.")
 
 def check_path_environment():
     """Check PATH environment variable."""
@@ -117,8 +118,7 @@ def provide_solutions():
     print("   - Or: pip install --user yt-dlp")
     
     print("\n3. If ffmpeg is not found:")
-    print("   - Download from: https://ffmpeg.org/download.html")
-    print("   - Add ffmpeg.exe location to PATH")
+    print("   - Run python setup.py to install FFmpeg automatically.")
     
     print("\n4. If PATH issues persist:")
     print("   - Restart command prompt/terminal after installation")

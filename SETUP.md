@@ -4,7 +4,7 @@ This guide will help you set up and use the YouTube to MP3 converter script.
 
 ## Prerequisites
 
-### 1. Python 3.6 or higher
+### 1. Python 3.11 or higher
 Make sure you have Python installed:
 ```bash
 python3 --version
@@ -12,15 +12,25 @@ python3 --version
 python --version
 ```
 
-### 2. Install Python Dependencies
+### 2. Run Automated Setup (Windows)
+
+From the project directory:
+
 ```bash
-pip install -r requirements.txt
-# or
-pip install yt-dlp
+python setup.py
 ```
 
-### 3. Install FFmpeg
-FFmpeg is required for audio conversion and must be installed separately:
+The script installs Python dependencies, Deno, FFmpeg, and FFprobe, checks
+their versions, and places missing portable tools in `.tools/bin/`.
+The converter finds this directory automatically.
+
+### 3. Manual Setup (macOS/Linux)
+```bash
+python -m pip install --upgrade -r requirements.txt
+```
+
+Install FFmpeg using your package manager, then run `python setup.py`
+to install or verify Deno and the Python dependencies.
 
 #### On Ubuntu/Debian:
 ```bash
@@ -33,13 +43,7 @@ sudo apt install ffmpeg
 brew install ffmpeg
 ```
 
-#### On Windows:
-1. Download FFmpeg from https://ffmpeg.org/download.html
-2. Extract the files to a folder (e.g., `C:\ffmpeg`)
-3. Add the `bin` folder to your system PATH
-4. Restart your command prompt
-
-#### Verify FFmpeg installation:
+#### Verify a system FFmpeg installation:
 ```bash
 ffmpeg -version
 ```
@@ -101,9 +105,8 @@ The script supports various YouTube URL formats:
    - Use `python test_windows_fix.py` to test the fix
 
 3. **"ffmpeg not found" error**
-   - Install FFmpeg following the instructions above
-   - Make sure FFmpeg is in your system PATH
-   - On Windows, restart command prompt after adding FFmpeg to PATH
+   - On Windows, run `python setup.py` again to install the portable tools
+   - On macOS/Linux, install FFmpeg using your package manager
 
 4. **Permission errors**
    - Make sure you have write permissions in the output directory
